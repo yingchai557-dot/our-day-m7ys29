@@ -36,12 +36,10 @@ button:active,a:active{opacity:.78}
 #music.onpaper svg{color:#653826cc;filter:none;background:#ffffffbd;border-radius:50%}
 #music[aria-pressed=true] .mute{display:none}
 #music[aria-pressed=true] svg{animation:spin 9s linear infinite}
-.appear{opacity:0;transition:opacity .85s ease}
-.appeared{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.appear{opacity:1}}
-@media print{.controls{display:none!important}.appear{opacity:1!important}}
-.print .controls{display:none!important}.print .appear{opacity:1!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.controls,.map-help{display:none!important}}
+.print .controls,.print .map-help{display:none!important}
 .hero{position:relative;height:42.7rem}
 .door{position:absolute;inset:0 0 auto;height:41.7rem;background:white}
 .door img{object-position:46.2% center}
@@ -139,25 +137,61 @@ h3 em{font:1.55rem/1 Cr,serif;margin:0 .44rem 0 .78rem}
 .last{width:32.8rem;height:39.5rem;margin:3.5rem auto 0}
 .last img{object-position:50% 28%}
 .ending{padding:6.5rem 0 max(3.1rem,env(safe-area-inset-bottom))}
-@media (prefers-reduced-motion:no-preference){
- body:not(.print) h1 .letters{animation:veil 1.05s ease-out both}
- body:not(.print) .names,body:not(.print) h1 span{animation:veil 1.18s .1s ease-out both}
- @keyframes veil{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
-}
-@media (prefers-reduced-motion:no-preference){
- body:not(.print) .door img{animation:greet 4.3s cubic-bezier(.19,.7,.24,1) both;transform-origin:48% 39%}
- body:not(.print) .rise.appeared{animation:read 1.12s cubic-bezier(.2,.64,.18,1) both}
- body:not(.print) .marked.appeared path{animation:ink 1.42s .25s ease both;stroke-dasharray:160}
- body:not(.print) .love.appeared{animation:flow 1.6s ease both}
- @keyframes greet{from{transform:scale(1.052)}to{transform:scale(1)}}
- @keyframes read{from{transform:translateY(1.35rem)}to{transform:translateY(0)}}
- @keyframes ink{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
- @keyframes flow{from{clip-path:inset(-40% 112% -40% -22%)}to{clip-path:inset(-40% -20% -40% -22%)}}
-}
 .venue p{line-height:2.65rem;letter-spacing:.11rem;font-size:1.36rem}
 .venue p span{font-size:1.51rem}
-.map-print{display:block;width:32.8rem;margin:2.54rem auto 0;background:#f4f0e9;box-shadow:0 0 0 .7px #dacab8}
-.map-print svg{width:100%;height:auto;display:block;stroke:none;letter-spacing:0}
+.map-print{display:block;width:32.8rem;margin:2.18rem auto 0;line-height:1.5;touch-action:manipulation}
+.venue-map{display:block;width:100%;height:auto;letter-spacing:0}
+.map-help{display:flex;align-items:center;justify-content:center;gap:.48rem;font:1.22rem/1.82rem var(--serif);letter-spacing:.1rem;margin:1.14rem auto 2.6rem;color:#774535}
+.map-help svg{width:1.42rem;height:1.42rem}
+.map-print:active{opacity:.95}
+.map-print:active .map-help{color:var(--red)}
+.print .rosepair{margin-top:1.65rem}
+@media screen and (prefers-reduced-motion:no-preference) {
+ body:not(.print) #book{--ease:cubic-bezier(.2,.68,.21,1);--delay:0ms}
+ .opening-scene .door img{transform-origin:49% 39%}
+ .opening-scene:not(.ready) :is(h1,.names,.opening){opacity:.35}
+ .opening-scene.ready .door img{animation:still 5.8s cubic-bezier(.2,.53,.26,1) both}
+ .opening-scene.ready h1 .letters{animation:intro 960ms 80ms var(--ease) both}
+ .opening-scene.ready h1 span{animation:intro 830ms 275ms var(--ease) both}
+ .opening-scene.ready .names{animation:intro 820ms 435ms var(--ease) both}
+ .opening-scene.ready .opening h2{animation:intro 840ms 605ms var(--ease) both}
+ .opening-scene.ready .invite{animation:intro 760ms 735ms var(--ease) both}
+ .opening-scene.ready .opening .thread,.line.appeared{transform-origin:50% 0%;animation:thread 690ms 870ms var(--ease) both}
+ .opening-scene.ready .opening blockquote{animation:reading 860ms 1080ms var(--ease) both}
+ .line.appeared{animation-delay:0ms}
+ .waiting:not(.mark,.location,.line){opacity:0}
+ .line.waiting{transform-origin:50% 0%;transform:scale(.68,0)}
+ .mark.waiting path,.location.waiting .map-pin{opacity:0}
+ .words.appeared{animation:reading 670ms var(--delay) var(--ease) both}
+ .portrait.appeared,.sequence.appeared figure{animation:picture 880ms var(--delay) var(--ease) both}
+.portrait.appeared img,.sequence.appeared figure img{animation:still 3.15s var(--delay) var(--ease) both}
+ .portrait.appeared.together img{animation:none}
+ .sequence.appeared figure:nth-child(2){--delay:145ms}
+ .sequence.appeared figure:nth-child(3){--delay:255ms}
+ .sequence.appeared .love,.wedding.appeared{animation:inscription 1.05s .16s ease both}
+ .sequence.appeared .love{animation-delay:.42s}
+ .month-view.appeared{animation:reading 540ms var(--ease) both}
+ .marked.appeared path{animation:ink 1.05s 120ms cubic-bezier(.42,.09,.22,.97) both;stroke-dasharray:160}
+ .hours.appeared div{animation:reading 520ms var(--ease) both}
+ .hours.appeared div:nth-child(2){animation-delay:80ms}
+ .hours.appeared div:nth-child(3){animation-delay:160ms}
+ .location.appeared .map-pin{transform-origin:50% 100%;transform-box:fill-box;animation:place .74s 100ms var(--ease) both}
+ .location.appeared .pin-light{transform-box:fill-box;transform-origin:center;animation:locate 1.32s .43s ease-out both}
+ .location.appeared .map-help{animation:reading .54s .35s var(--ease) both}
+ /* Skip the stagger when a guest flicks past several sections. */
+ #book .brief,#book .brief *{animation-delay:0s!important;animation-duration:.2s!important}
+ #book .brief img,#book .brief .pin-light{animation:none!important}
+ body.print #book *,body.print #book .waiting{animation:none!important;opacity:1!important}
+ @keyframes intro{from{opacity:.27;transform:translateY(.55rem)}to{opacity:1;transform:none}}
+ @keyframes reading{from{opacity:.09;transform:translateY(.68rem)}to{opacity:1;transform:none}}
+ @keyframes picture{from{opacity:.24;transform:translateY(.84rem)}to{opacity:1;transform:none}}
+ @keyframes thread{from{transform:scale(.68,0)}to{transform:scale(.68,1)}}
+ @keyframes ink{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
+ @keyframes still{from{transform:scale(1.023)}to{transform:none}}
+ @keyframes inscription{from{clip-path:inset(-55% 115% -45% -22%)}to{clip-path:inset(-55% -25% -45% -22%)}}
+ @keyframes place{from{opacity:0;transform:translateY(-5px) scale(.91)}to{opacity:1;transform:none}}
+ @keyframes locate{from{opacity:0;transform:scale(.65)}18%{opacity:.56}to{opacity:0;transform:scale(1.45)}}
+}
 
 </style><meta property="og:image" content="https://yingchai557-dot.github.io/our-day-m7ys29/media/38-hq.jpg">
 <link rel="preload" as="image" href="media/38.webp">
@@ -235,28 +269,114 @@ h3 em{font:1.55rem/1 Cr,serif;margin:0 .44rem 0 .78rem}
   <div class="venue" id="where">
    <h3><svg xmlns="http://www.w3.org/2000/svg" class="letters " viewBox="-12 -34 614.20 140" role="img" aria-label="Address" fill="currentColor" fill-rule="evenodd" preserveAspectRatio="none"><path transform="translate(0.0 -29.0) scale(1.29)" d="M-4 100H8V98H0L59 0H75V98H80V100H51V98H59V5L16 75H42Q51 82 45 85Q39 85 42 77H15L2 98H10V100H-4Z"/><path transform="translate(111.2 0.0) scale(1)" d="M2 0H34C63 0 85 18 85 50S64 100 34 100H2ZM18 3V97H34C57 97 67 84 67 50S57 3 34 3Z"/><path transform="translate(206.2 0.0) scale(1)" d="M2 0H34C63 0 85 18 85 50S64 100 34 100H2ZM18 3V97H34C57 97 67 84 67 50S57 3 34 3Z"/><path transform="translate(301.2 0.0) scale(1)" d="M2 0H36C58 0 72 9 72 25C72 39 58 49 40 50C60 52 64 59 68 80C71 95 73 98 80 98V100C64 103 55 98 52 79C49 56 45 52 31 52H18V100H2ZM18 3V49H32C48 49 55 42 55 25Q55 3 35 3Z"/><path transform="translate(387.2 0.0) scale(1)" d="M2 0H60V13L57 3H18V46H51V49H18V97H59L62 85V100H2Z"/><path transform="translate(457.2 0.0) scale(1)" d="M60 5V25H58C55 9 45 1 32 1C19 1 12 8 12 17C12 39 66 36 66 71C66 90 51 102 31 102Q16 102 3 94V72H5C9 90 18 99 32 99C47 99 55 91 55 81C55 58 2 59 2 26C2 8 16 -2 32 -2Q48 -2 60 5Z"/><path transform="translate(533.2 0.0) scale(1)" d="M60 5V25H58C55 9 45 1 32 1C19 1 12 8 12 17C12 39 66 36 66 71C66 90 51 102 31 102Q16 102 3 94V72H5C9 90 18 99 32 99C47 99 55 91 55 81C55 58 2 59 2 26C2 8 16 -2 32 -2Q48 -2 60 5Z"/></svg><em>/</em>地点</h3>
     <p>河南省驻马店市泌阳县　<span>盘古宾馆</span><br>行政路中段 · 县委对面</p>
-    <a class="map-print" href="https://surl.amap.com/1RYxmPFU94nU" aria-label="打开高德地图，查看盘古宾馆（行政路）" rel="noreferrer">
-     <svg viewBox="0 0 338 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="位置示意图。盘古宾馆在行政路南侧，县委对面，宾馆停车场在西南侧。">
-       <rect width="338" height="180" fill="#f4f0e9"/>
-       <g fill="#eae5dc"><path d="M0 12h47v15H0zM0 32h42v17H0zM62 3h15v46H62zM82 28h15v21H82zM200 0h33v16h-33zM239 0h21v36h-21zM201 22h32v27h-32zM295 0h43v23h-43zM294 30h44v19h-44zM0 89h72v15H0zM0 110h33v34H0zM38 110h34v23H38zM0 151h71v29H0zM197 88h65v17h-65zM205 111h57v21h-57zM215 140h47v18h-47zM295 88h43v28h-43zM295 122h26v31h-26zM326 125h12v53h-12zM96 171h79v9H96z"/></g>
-       <path fill="#e0e5d6" d="M105 0h88v48h-88zM237 41h25v8h-25zM181 168h61v12h-61zM295 159h26v21h-26z"/>
-       <path fill="#f0e1d7" stroke="#d8bfae" stroke-width=".7" d="M89 89h103v73H89z"/>
-       <g fill="none" stroke="#fffefa"><path d="M0 68H338" stroke-width="24"/><path d="M278 0v180" stroke-width="17"/><path d="M54 0v57M81 74v106M197 0v58M195 136h75" stroke-width="5"/></g>
-       <path fill="#fffdfa" d="M98 112h36V85h7v37H98z" opacity=".9"/>
-       <g text-anchor="middle" fill="#705e4b" font-family="Hua,Songti SC,serif" font-size="12.5">
-        <text x="149" y="29">泌阳县委</text><text x="144" y="72" letter-spacing="4.4" fill="#514438" font-size="13">行政路</text>
-        <text x="239" y="100" font-size="11.5">新华书店</text>
-        <text x="138" y="141" font-family="Names,Songti SC,serif" fill="#692a24" font-size="15.8" letter-spacing="1.6">盘古宾馆</text>
-        <text x="116" y="157" font-size="10.9">停车场</text>
-        <text x="310" y="42" font-size="10.4">北</text>
-        <text x="300" y="172" font-size="9.8">位置示意</text>
+    <a class="map-print" href="https://surl.amap.com/1RYxmPFU94nU" aria-label="打开高德地图，查看泌阳盘古宾馆（行政路）" rel="noreferrer">
+     <svg class="venue-map" viewBox="0 0 352 215" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="位置示意图，北朝上。盘古宾馆在行政路南侧，正对泌阳县委。东侧为行政路与人民路交叉口。">
+      <defs>
+       <linearGradient id="ivory" x1=".1" y1="0" x2=".78" y2="1">
+        <stop stop-color="#faf7f0"/><stop offset=".53" stop-color="#f6f2e9"/><stop offset="1" stop-color="#f9f5ef"/>
+       </linearGradient>
+       <radialGradient id="court">
+        <stop stop-color="#fffdf7"/><stop offset=".64" stop-color="#fffdf8" stop-opacity=".92"/><stop offset="1" stop-color="#fffbf8" stop-opacity="0"/>
+       </radialGradient>
+       <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse">
+        <path d="M0 3.2 3.2 0" stroke="#b19e81" stroke-width=".34" opacity=".43"/>
+       </pattern>
+       <g id="oak" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cy="-.5" rx="7.8" ry="1.1" fill="#8d795a" opacity=".12"/>
+        <path fill="#d5d5bb" d="M-1-6Q-5-5-8-9Q-13-11-10-16Q-12-20-8-21Q-9-26-5-26Q-4-31 0-29Q5-30 6-25Q11-25 10-19Q14-16 11-13Q11-9 8-9Q7-5 1-6Z"/>
+        <path fill="#a9b18a" opacity=".45" d="M0-6Q-6-4-9-10L-6-10Q-7-14-4-15L-3-10Q0-10 1-18L4-20Q6-21 6-26Q11-24 9-21Q14-19 11-14Q11-9 7-9Q4-4 0-6Z"/>
+        <path fill="#f0ead1" opacity=".64" d="M-10-17Q-11-20-7-21Q-9-25-5-25Q-5-30-1-28L2-27Q-5-26-3-23Q-9-23-6-17Q-8-19-10-17Z"/>
+        <g fill="none" stroke="#7d8064" stroke-width=".59">
+         <path d="M-3-6.3q-4 1-4.8-3.5q-4 .1-2.5-4.8q-3-4.2 2.3-6.8q-2-4.6 3.8-5.4q1-4.5 5.7-2.3q4-1.1 5 3.9q4.7.4 3.6 5.2q4.3 3.9.5 7.2q.6 4.6-4 4.2q-.8 3.6-4.2 2.4" opacity=".63"/>
+         <path d="M-3-18q-2.7-.4-1.8-3.9m8.6 2.2q2 0 2.2-2.5m-12 9q-1.5-.2-1.3-2m12.8 3q2 0 2.2-2.8M-.6-23.8q.8-2 2.4-1.7" opacity=".73"/>
+        </g>
+        <path d="M.4 0 .1-9l-.3-10M.2-7-5-14m4.9 3.6 4.5-6.1M.1-13.2l-2.3-3.4M1.5-12l3.5-1" fill="none" stroke="#73694f" stroke-width=".75"/>
        </g>
-       <g transform="translate(138 101)">
-        <path d="M0 21C-3 17-14 9-14 0a14 14 0 1 1 28 0c0 9-11 17-14 21Z" fill="#8a302c" stroke="#fffefa" stroke-width="1.65"/>
-        <path d="M0 5C-12-2-4-9 0-4C4-9 12-2 0 5Z" fill="#fff6ec"/>
+       <g id="spire">
+        <path d="M0-41C-2.7-38-5-25-4.4-15Q-4.6-5-.7-4Q5-4 4.4-17Q4-37 0-41" fill="#a5ac89"/>
+        <path d="M0-40Q-4-34-4-17Q-4-10-1-7L.5-25Z" fill="#d0d1ae"/>
+        <path d="M0 0v-18m0 6 2-6m-2 3-1.7-6" fill="none" stroke="#766e52" stroke-width=".7"/>
        </g>
-       <path d="M310 10l-6 17 6-4 6 4z" fill="#806650"/><path d="M310 10v13l6 4z" fill="#c6b29d"/>
+       <g id="grove">
+        <path d="M-26 0Q-23-6-14-4Q-7-9 2-4Q10-8 14-5Q22-8 26 0Z" fill="#dae0c8"/>
+        <use xlink:href="#spire" transform="translate(-13 -1) scale(.95)"/>
+        <use xlink:href="#oak" transform="translate(3 -1) scale(1.12)"/>
+        <use xlink:href="#oak" transform="translate(16 1) scale(.71)"/>
+        <use xlink:href="#oak" transform="translate(-19 1) scale(.59)"/>
+        <path d="M-28 1h55m-46 2h16m12 0h9" stroke="#958566" stroke-width=".5" opacity=".7"/>
+       </g>
+       <g id="bay" stroke-width=".56" stroke="#8f6d51" fill="#faf4e6">
+        <path d="M0 0h12v25H0Z"/><path d="M2 5h3v6H2Zm5 0h3v6H7ZM2 15a1.5 1.5 0 0 1 3 0v8H2Zm5 0a1.5 1.5 0 0 1 3 0v8H7Z" fill="#d9c6ac"/>
+        <path d="M0 2h12M0 12h12M3.5 5v6m5-6v6" fill="none"/>
+       </g>
+       <g id="facade">
+        <path d="M-55 0h55l-1-5h-50Z" fill="url(#hatch)" stroke="#97775b" stroke-width=".73"/>
+        <use xlink:href="#bay" x="-52"/><use xlink:href="#bay" x="-40"/><use xlink:href="#bay" x="-28"/>
+        <path d="M-52-6v-3h1.8v3M-55 .4H-8M-53 1.6H-8m-46 23h47m-49 1.6H-9" stroke="#8f6d51" stroke-width=".69" fill="none"/>
+       </g>
+      </defs>
+      <path fill="url(#ivory)" d="M0 0h352v215H0Z"/>
+      <g fill="url(#hatch)" stroke="#dfd5c2" stroke-width=".5">
+        <path d="M-3-3h76L69 65H-3ZM79-3h9l-3 68H75ZM307-3h48v68h-47ZM309 106h46v111h-44ZM-3 104h57l-6 114H-3Z"/>
+        <path d="M226-4h46l1 19h-47ZM55 200h44v18H53ZM226 199h52v19h-52Z"/>
+      </g>
+      <path d="M107 6h108v51H107Z" fill="#e8e6d4" opacity=".32"/>
+      <path d="M77 1l-4 64M49 215l5-114" stroke="#fffdfa" stroke-width="4"/>
+      <ellipse cx="162" cy="166" rx="124" ry="71" fill="url(#court)"/>
+      <g stroke="#b9aa8c" stroke-width=".85" fill="#fffefb">
+       <path d="M278-3l1.8 62q0 8-8 8H-3v30h275q8 0 8.5 8l2.5 113h26l-2.5-113q0-8 8-8H355V67h-41q-8 0-8.2-8L304-3Z"/>
+      </g>
+      <g fill="none" stroke="#c5ad89" stroke-width=".48">
+       <path d="M274-4l2 62q.2 5-5 5H0m0 38h271q5 0 5.4 5l2.5 110m29-220 2 62q0 5 5 5h37m0 38h-37q-5 0-4.9 5l2.5 110"/>
+       <path d="M9 82H114m91 0h66m45 0h30M292 6v56m1 43v8m2 77v20" stroke-dasharray="4 4"/>
+      </g>
+      <g transform="translate(35 33)" fill="#74593f" text-anchor="middle">
+        <circle cy="4.5" r="13.1" fill="none" stroke="#af936e" stroke-width=".56"/>
+        <path d="M0-11 4 5 0 19-4 5Z" fill="#f6f1e5" stroke="#917352" stroke-width=".62"/>
+        <path d="M0-11 4 5 0 4Zm0 15v15L-4 5Z"/>
+        <path d="M-17 4h34" stroke="#977758" stroke-width=".42"/>
+        <text y="-14" font-family="Names,serif" font-size="10.5">北</text>
+      </g>
+      <use xlink:href="#grove" transform="translate(83 54) scale(-.72 .72)"/>
+      <use xlink:href="#grove" transform="translate(238 54) scale(.78)"/>
+      <g transform="translate(161 13)" stroke="#89785c" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-11 5 0-1l11 6H-11Zm2.2 2h17.6M-8 9v5m5.3-5v5m5.4-5v5M8 9v5m-17 1.6H9m-20 2h22"/>
+        <circle cy="2.2" r=".62" fill="#89785c"/>
+      </g>
+      <g font-family="Names,Songti SC,serif" text-anchor="middle" fill="#574b38">
+       <text x="161.8" y="50.5" letter-spacing="1.6" font-size="14.4">泌阳县委</text>
+       <text x="163" y="87" letter-spacing="5.6" font-size="14.7">行政路</text>
+       <text font-size="13.2"><tspan x="293.5" y="136">人</tspan><tspan x="294" y="155">民</tspan><tspan x="294.5" y="174">路</tspan></text>
+      </g>
+      <use xlink:href="#grove" transform="translate(334 57) scale(.52)"/>
+      <use xlink:href="#grove" transform="translate(330 176) scale(-.64 .64)"/>
+      <use xlink:href="#grove" transform="translate(23 146) scale(.68)"/>
+      <use xlink:href="#oak" transform="translate(64 190) scale(.73)"/>
+      <use xlink:href="#oak" transform="translate(257 190) scale(-.73 .73)"/>
+      <g transform="translate(161 134)" fill="#f8edda" stroke="#926b50" stroke-linejoin="round">
+       <path d="M-72 27H69M-60 29H57M-38 31H42" stroke-width=".45"/>
+       <use xlink:href="#facade"/><use xlink:href="#facade" transform="scale(-1 1)"/>
+       <path d="M-17 24V-3H17v27Zm-2-27 19-7 19 7Z" stroke-width=".82"/>
+       <path d="M-18 24h36m-38 1.8h40m-42 1.8h44M-14-1h28M-13 1v21m26 0V1M-10 22V1m20 0v21M-7 22V12a7 7 0 1 1 14 0v10Z" fill="#fff9e9" stroke-width=".85"/>
+       <path d="M-5 22V12a5 5 0 0 1 10 0v10ZM0 8v14m-5-10H5" stroke-width=".7" fill="#d2b89f"/>
+      </g>
+      <use xlink:href="#grove" transform="translate(88 158) scale(.98)"/>
+      <use xlink:href="#grove" transform="translate(234 158) scale(-.98 .98)"/>
+      <g transform="translate(161 113.6)">
+       <circle class="pin-light" r="16" fill="none" stroke="#983831" stroke-width="1.25" opacity="0"/>
+       <g class="map-pin">
+        <path d="M0 17C-2 14-13 8-13-1a13 13 0 1 1 26 0C13 8 2 14 0 17Z" fill="#932f31" stroke="#fffcf7" stroke-width="1.65"/>
+        <path d="M0 4.7C-2 3.3-6.25.5-6.25-2.6c0-3.7 4.1-4.6 6.25-1.5 2.15-3.1 6.25-2.2 6.25 1.5C6.25.5 2 3.3 0 4.7Z" fill="#fffaf1"/>
+       </g>
+      </g>
+      <g text-anchor="middle">
+       <text x="162.5" y="183.5" fill="#79292a" letter-spacing="3" font-size="18.8" font-family="Names,Songti SC,serif" stroke="#79292a" stroke-width=".28">盘古宾馆</text>
+       <text x="162" y="199.2" letter-spacing="1.68" font-size="10.8" fill="#865441" font-family="Cr,Georgia,serif">PANGU HOTEL</text>
+      </g>
+      <g stroke="#ac926d" fill="none" stroke-width=".64"><path d="M99 178h12m99 0h12"/><path d="M93 178l2-2 2 2-2 2ZM224 178l2-2 2 2-2 2Z"/></g>
+      <rect x=".45" y=".45" width="351.1" height="214.1" fill="none" stroke="#d2bea0" stroke-width=".9"/>
      </svg>
+     <span class="map-help" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.25"><path d="M2 9 17.5 2.5 11 18 8.7 11.3Z"/></svg>轻触地图，在高德查看路线</span>
     </a>
   </div>
   <div class="rosepair"><figure><img loading="lazy" decoding="async" src="media/46.webp" onerror="this.onerror=null;this.src='media/46-hq.jpg'" alt="莹莹与明忠相视而笑"></figure><figure><img loading="lazy" decoding="async" src="media/51.webp" onerror="this.onerror=null;this.src='media/51-hq.jpg'" alt="莹莹身穿粉纱，手持兰花"></figure></div>
@@ -273,27 +393,91 @@ h3 em{font:1.55rem/1 Cr,serif;margin:0 .44rem 0 .78rem}
 </main>
 <audio preload="auto" id="song" loop playsinline src="media/wedding.mp3"></audio>
 <script>(()=>{
-const song=document.getElementById('song'), disc=document.getElementById('music');
-const update=()=>{
- disc.setAttribute('aria-pressed',String(!song.paused));
- disc.setAttribute('aria-label',song.paused?'播放音乐':'暂停音乐');
-};
-song.addEventListener('playing',update);
-song.addEventListener('pause',update);
-disc.addEventListener('click',()=>{
- if(song.paused) song.play().catch(()=>{update();disc.setAttribute('aria-label','重新播放音乐')});
- else song.pause();
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused)song.pause()});
-const tone=()=>disc.classList.toggle('onpaper',window.scrollY>document.getElementById('begin').offsetHeight*.71);
-addEventListener('scroll',tone,{passive:true});
-addEventListener('resize',tone,{passive:true});
-tone();
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
- const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('appeared');io.unobserve(target)}}),{rootMargin:'0px 0px -3% 0px'});
- document.querySelectorAll('section:not(.opening) p,.prose h2,.plan h2,.calendar,.ending h2').forEach(e=>{e.classList.add('appear','rise');io.observe(e)});
- document.querySelectorAll('.marked,.love').forEach(e=>io.observe(e));
- document.querySelectorAll('.meet figure,.glow,.pair,.red,.scarlet,.gather,.rosepair,.last').forEach(e=>{e.classList.add('rise');io.observe(e)});
-}
+ const $=s=>document.querySelector(s);
+ const song=$('#song'),disc=$('#music'),hero=$('.hero');
+ function update(){
+  disc.setAttribute('aria-pressed',String(!song.paused));
+  disc.setAttribute('aria-label',song.paused?'播放音乐':'暂停音乐');
+ }
+ song.addEventListener('playing',update);
+ song.addEventListener('pause',update);
+ disc.addEventListener('click',()=>{
+  if(song.paused) song.play().catch(()=>{update();disc.setAttribute('aria-label','重新播放音乐')});
+  else song.pause();
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!song.paused)song.pause()});
+
+ let limit=0,previous=scrollY,last=performance.now(),quickUntil=0,frame=0;
+ function onScroll(){
+  frame=0;
+  const now=performance.now(),travel=Math.abs(scrollY-previous);
+  if(travel>innerHeight*.28||travel/Math.max(now-last,16)>1.65)quickUntil=now+160;
+  disc.classList.toggle('onpaper',scrollY>limit);
+  last=now;
+  previous=scrollY;
+ }
+ function size(){limit=hero.offsetHeight*.71;onScroll()}
+ addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(onScroll)},{passive:true});
+ addEventListener('resize',size,{passive:true});
+ size();
+
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ if(reduce.matches||!('IntersectionObserver' in window))return;
+ const book=$('#book');
+ // With scripts off, print, or a restored reading position, the whole letter stays readable.
+ if(scrollY < 8) {
+  const cover=$('.door img');
+  book.classList.add('opening-scene');
+  const start=()=>book.classList.add('ready');
+  if(cover.complete) start();
+  else {
+   cover.addEventListener('load',start,{once:true});
+   cover.addEventListener('error',start,{once:true});
+   setTimeout(start,850);
+  }
+ }
+ function reveal(entries,observer){
+  for(const entry of entries){
+   const node=entry.target;
+   if(entry.isIntersecting){
+    const fast=performance.now()<quickUntil||entry.boundingClientRect.top<innerHeight*.46;
+    if(fast)node.classList.add('brief');
+    node.classList.remove('waiting');
+    node.classList.add('appeared');
+    observer.unobserve(node);
+   }else if(entry.boundingClientRect.bottom<0){
+    node.classList.remove('waiting');
+    observer.unobserve(node);
+   }
+  }
+ }
+ const watcher=new IntersectionObserver(reveal,{rootMargin:'0px 0px -6px 0px'});
+ // Let the hotel itself enter the screen before the pin appears.
+ const locator=new IntersectionObserver(reveal,{rootMargin:'0px 0px -'+Math.round(book.clientWidth*.29)+'px 0px'});
+ function watch(selector,kind,delay=0){
+  for(const e of document.querySelectorAll(selector)){
+   e.classList.add(kind);
+   if(delay)e.style.setProperty('--delay',delay+'ms');
+   if(e.getBoundingClientRect().top>=innerHeight-6)e.classList.add('waiting');
+   (kind==='location'?locator:watcher).observe(e);
+  }
+ }
+ watch('.solo,.together,.pair,.glow,.red,.gather,.last','portrait');
+ watch('.collage,.scarlet,.rosepair','sequence');
+ watch('.stamp,.meet p,.sun,.prose h2,.prose p,.note p,.oath,.vows p,.wedding,.plan h2,.plan h3,.sunshine,.venue p,.ending h2,.ending p','words');
+ watch('.prose .sub,.plan .sub,.fulldate,.provisional','words',65);
+ watch('.vows .thread,.prose .thread','line');
+ watch('.calendar','month-view');
+ watch('.marked','mark');
+ watch('.schedule','hours');
+ watch('.map-print','location');
+ const finish=()=>{
+  watcher.disconnect();
+  locator.disconnect();
+  book.classList.remove('opening-scene');
+  document.querySelectorAll('.waiting').forEach(e=>e.classList.remove('waiting'));
+ };
+ if(reduce.addEventListener)reduce.addEventListener('change',finish,{once:true});
+ else if(reduce.addListener)reduce.addListener(finish);
 })();
 </script></body></html>
