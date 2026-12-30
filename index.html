@@ -392,20 +392,69 @@ h3 em{font:1.32rem/1 var(--rom);margin:0 .72rem 0 .92rem;color:#98816b}
   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.4"/><path d="M14 20V10.5l8-1.6V18M14 13.1l8-1.6"/><ellipse cx="11.6" cy="20.5" rx="2.5" ry="1.85" transform="rotate(-18 11.6 20.5)" fill="currentColor"/><ellipse cx="19.6" cy="18.5" rx="2.5" ry="1.85" transform="rotate(-18 19.6 18.5)" fill="currentColor"/><path class="mute" d="M6 6l20 20"/></svg>
  </button>
 </main>
-<audio preload="metadata" id="song" loop playsinline src="media/wedding.mp3"></audio>
+<audio id="song" autoplay loop preload="auto" playsinline webkit-playsinline src="media/wedding.mp3"></audio>
 <script>(()=>{
  const $=s=>document.querySelector(s);
  const song=$('#song'),disc=$('#music'),hero=$('.hero'),book=$('#book');
- function update(){
-  disc.setAttribute('aria-pressed',String(!song.paused));
-  disc.setAttribute('aria-label',song.paused?'播放音乐':'暂停音乐');
+ // Start with sound when the host permits it. An explicit pause always wins.
+ let wantsMusic=true,needsGesture=true,playId=0;
+ function showMusic(playing){
+  disc.setAttribute('aria-pressed',String(playing));
+  disc.setAttribute('aria-label',playing?'暂停音乐':'播放音乐');
  }
- song.addEventListener('playing',update);
- song.addEventListener('pause',update);
- disc.addEventListener('click',()=>{
-  if(song.paused) song.play().catch(()=>{update();disc.setAttribute('aria-label','重新播放音乐')});
-  else song.pause();
+ function pauseMusic(){
+  ++playId;
+  song.autoplay=false;
+  song.pause();
+  showMusic(false);
+ }
+ function playMusic(manual=false){
+  if(!wantsMusic||document.hidden||document.body.classList.contains('print'))return;
+  if(song.error){
+   if(!manual)return;
+   song.load();
+  }
+  if(!song.paused)return;
+  const id=++playId;
+  needsGesture=true;
+  const failed=()=>{
+   if(id!==playId||!wantsMusic||!song.paused)return;
+   showMusic(false);
+  };
+  try{
+   const playing=song.play();
+   if(playing&&typeof playing.catch==='function')playing.catch(failed);
+  }catch(_){failed()}
+ }
+ song.addEventListener('playing',()=>{
+  if(!wantsMusic||document.hidden){pauseMusic();return}
+  needsGesture=false;
+  showMusic(!song.paused);
  });
+ song.addEventListener('pause',()=>{if(song.paused)showMusic(false)});
+ song.addEventListener('error',()=>showMusic(false));
+ disc.addEventListener('click',()=>{
+  if(!song.paused){
+   wantsMusic=false;needsGesture=false;
+   pauseMusic();
+  }else{
+   wantsMusic=true;
+   playMusic(true);
+  }
+ });
+ function unlockMusic(e){
+  if(!wantsMusic||!needsGesture||disc.contains(e.target))return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  playMusic();
+ }
+ for(const ev of ['touchend','pointerup','click','keydown']){
+  document.addEventListener(ev,unlockMusic,{capture:true,passive:true});
+ }
+ document.addEventListener('WeixinJSBridgeReady',()=>{if(needsGesture)playMusic()});
+ addEventListener('pagehide',pauseMusic);
+ addEventListener('pageshow',e=>{if(e.persisted)playMusic()});
+ if(document.hidden)pauseMusic();
+ else playMusic();
 
  let limit=0,frame=0;
  function onScroll(){
@@ -548,8 +597,8 @@ h3 em{font:1.32rem/1 var(--rom);margin:0 .72rem 0 .92rem;color:#98816b}
  if(reduce.addEventListener)reduce.addEventListener('change',start);
  else if(reduce.addListener)reduce.addListener(start);
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(!song.paused)song.pause();stop()}
-  else start();
+  if(document.hidden){pauseMusic();stop()}
+  else{start();playMusic()}
  });
  addEventListener('pageshow',e=>{if(e.persisted)start()});
  addEventListener('pagehide',stop);
