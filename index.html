@@ -39,31 +39,34 @@ button:active,a:active{opacity:.78}
 @media print{.controls,.map-help{display:none!important}}
 .print .controls,.print .map-help{display:none!important}
 /* The photograph and the white paper blend on separate layers from the type. */
-.hero{position:relative;height:42.45rem}
-.door{position:absolute;inset:0 0 auto;height:39.8rem;background:linear-gradient(to bottom,#523326 70%,white 96%);-webkit-mask-image:linear-gradient(black 96%,transparent 99.5%);mask-image:linear-gradient(black 96%,transparent 99.5%)}
+.hero{position:relative;height:44.25rem}
+.door{position:absolute;inset:0 0 auto;height:42rem;background:linear-gradient(155deg,#533724,#9d7e68 76%);-webkit-mask-image:linear-gradient(black 96%,transparent 99.5%);mask-image:linear-gradient(black 96%,transparent 99.5%)}
 .door img{object-position:48.85% center}
 .door:after{content:"";position:absolute;inset:0 0 -1px;pointer-events:none;background:
  linear-gradient(to bottom,#fff0 57%,rgba(255,255,255,.016) 61%,rgba(255,255,255,.065) 65%,rgba(255,255,255,.153) 69%,rgba(255,255,255,.263) 73%,rgba(255,255,255,.405) 77%,rgba(255,255,255,.566) 81%,rgba(255,255,255,.72) 85%,rgba(255,255,255,.852) 89%,rgba(255,255,255,.944) 93%,rgba(255,255,255,.99) 97%,#fff 100%),
  radial-gradient(ellipse 86% 32% at 51% 68%,rgba(38,23,16,.47),rgba(40,26,18,.372) 34%,rgba(40,26,18,.225) 56%,rgba(40,26,18,.073) 79%,rgba(40,26,18,0) 100%)}
 .letters{display:block;font:300 2.18rem/1 var(--rom);letter-spacing:.073em;word-spacing:.02em;text-transform:uppercase;white-space:nowrap;font-synthesis:none;font-kerning:normal}
 .letters b{font-size:1.21em;font-weight:inherit;letter-spacing:.05em}
-h1{position:absolute;top:22.4rem;left:0;right:0;color:white}
-h1 .letters{font-size:3.54rem;letter-spacing:.083em;text-shadow:0 1px .52rem #391e1126}
-h1 .letters b{letter-spacing:.075em}
-h1 span{display:block;font:1.46rem/2.1rem var(--han);margin-top:1.7rem;letter-spacing:.38rem;text-indent:.38rem;text-shadow:0 .08rem .4rem #361c1180}
-.names{position:absolute;display:flex;justify-content:center;align-items:center;left:0;right:0;top:33.64rem;height:4rem;font:1.68rem/1.2 var(--han);letter-spacing:.15rem;text-indent:.15rem;color:#2f211d}
+h1{position:absolute;top:24.9rem;left:0;right:0;color:white}
+h1 .letters{font-size:3.45rem;letter-spacing:.107em;text-indent:.107em;text-shadow:0 1px .52rem #391e1126}
+h1 .letters b,.stamp .letters b{font-size:inherit;letter-spacing:inherit}
+h1 span{display:block;font:1.31rem/2.1rem var(--han);margin-top:1rem;letter-spacing:.395rem;text-indent:.395rem;text-shadow:0 .08rem .4rem #361c1180}
+.names{position:absolute;display:flex;justify-content:center;align-items:center;left:0;right:0;top:39.65rem;height:4rem;font:2.04rem/1.2 var(--han);letter-spacing:.19rem;text-indent:.19rem;color:#2f211d}
 .names i,.together i{font:italic 400 1.84rem/1 var(--rom);letter-spacing:0;text-indent:0;color:#76503b;padding:0 .84rem 0 .67rem}
 h2{display:flex;justify-content:center;color:#271f1b}
-.opening h2 .letters,.flat h2 .letters{font-weight:400;font-size:1.62rem;letter-spacing:.07em}
-.invite{font-size:1.315rem;margin-top:1.83rem;line-height:2.24rem;letter-spacing:.06rem;text-indent:.06rem}
+.names i{font-size:2.14rem;color:#896850;padding:0 1.02rem 0 .88rem}
+.invite{font-size:1.34rem;color:#503c32;line-height:2.24rem;letter-spacing:.087em;text-indent:.087em}
 .thread{width:1px;height:4.8rem;background:#8e8073;transform:scaleX(.65);margin:1.12rem auto 0}
 blockquote{position:relative;width:fit-content;margin:auto;text-align:center;line-height:2.04rem}
-.opening blockquote{margin-top:2.08rem;line-height:2.11rem;letter-spacing:.037rem}
+.opening .thread{height:3.36rem;margin:3.19rem auto 3.12rem;background:#b69a7f}
+.opening blockquote{font-size:1.32rem;line-height:2.44rem;letter-spacing:.037rem;color:#504039}
+.opening blockquote:before,.opening blockquote:after{display:none}
 blockquote:before,blockquote:after,.prose p:before{position:absolute;display:block;content:"“";font:400 2.64rem/1 var(--rom);color:#b9ac9e;pointer-events:none}
 blockquote:before{left:-1rem;top:-1.53rem}
 blockquote:after{content:"”";bottom:-2.4rem;right:-1.17rem}
-.solo{width:26.8rem;height:40.2rem;margin:6rem auto 0}
-.stamp{display:flex;align-items:center;justify-content:center;outline:1px solid #856f5d;outline-offset:-1px;width:10.46rem;height:2.75rem;font:400 1.29rem/1 var(--rom);letter-spacing:.17rem;text-indent:.17rem;color:#452f24;margin:3.56rem auto 3.54rem}
+.solo{width:26.8rem;height:40.2rem;margin:5.2rem auto 0}
+.stamp{margin:3.35rem auto 2.54rem;color:#78563e}
+.stamp .letters{font-weight:400;font-size:1.45rem;line-height:2.2rem;letter-spacing:.114em;text-indent:.114em;word-spacing:.09em}
 .meet p{line-height:2.49rem}
 .together{position:relative;width:32.8rem;margin:1.15rem auto 0;background:transparent;padding-top:3.68rem}
 .together:before{content:'';position:absolute;width:31.1rem;top:0;left:.85rem;border-top:.08rem solid #72645f}
@@ -156,12 +159,11 @@ h3 em{font:1.32rem/1 var(--rom);margin:0 .72rem 0 .92rem;color:#98816b}
  .opening-scene:not(.ready) :is(h1,.names,.opening){opacity:.35}
  .opening-scene.ready .door img{animation:still 5.8s cubic-bezier(.2,.53,.26,1) both}
  .opening-scene.ready h1 .letters{animation:intro 960ms 80ms var(--ease) both}
- .opening-scene.ready h1 span{animation:intro 830ms 275ms var(--ease) both}
- .opening-scene.ready .names{animation:intro 820ms 435ms var(--ease) both}
- .opening-scene.ready .opening h2{animation:intro 840ms 605ms var(--ease) both}
- .opening-scene.ready .invite{animation:intro 760ms 735ms var(--ease) both}
- .opening-scene.ready .opening .thread,.line.appeared{transform-origin:50% 0%;animation:thread 690ms 870ms var(--ease) both}
- .opening-scene.ready .opening blockquote{animation:reading 860ms 1080ms var(--ease) both}
+ .opening-scene.ready h1 span{animation:intro 910ms 145ms var(--ease) both}
+ .opening-scene.ready .names{animation:intro 850ms 445ms var(--ease) both}
+ .opening-scene.ready .invite{animation:intro 800ms 545ms var(--ease) both}
+ .opening-scene.ready .opening .thread,.line.appeared{transform-origin:50% 0%;animation:thread 675ms 775ms var(--ease) both}
+ .opening-scene.ready .opening blockquote{animation:reading 895ms 990ms var(--ease) both}
  .line.appeared{animation-delay:0ms}
  .waiting:not(.mark,.location,.line){opacity:0}
  .line.waiting{transform-origin:50% 0%;transform:scale(.68,0)}
@@ -203,19 +205,18 @@ h3 em{font:1.32rem/1 var(--rom);margin:0 .72rem 0 .92rem;color:#98816b}
 <body>
 <main id="book" aria-label="郭明忠与柴莹莹的婚礼邀请函">
  <header id="begin" class="hero">
-  <figure class="door"><img src="media/38.webp" onerror="this.onerror=null;this.src='media/38-hq.jpg'" alt="明忠和莹莹在阳光下相依，轻纱拂过肩头" fetchpriority="high"></figure>
+  <figure class="door"><img src="media/38.webp" onerror="this.onerror=null;this.src='media/38-hq.jpg'" alt="明忠和莹莹在阳光下相依，轻纱拂过肩头" fetchpriority="high" decoding="async"></figure>
   <h1><strong class="letters" lang="en" aria-label="Invitation"><b>I</b>nvitation</strong><span>婚礼请柬</span></h1>
   <div class="names">郭明忠<i>&amp;</i>柴莹莹</div>
  </header>
  <section id="welcome" class="opening" aria-label="邀请">
-  <h2><strong class="letters" lang="en" aria-label="Welcome to our Wedding"><b>W</b>elcome to our <b>W</b>edding</strong></h2>
   <p class="invite">诚邀您参加我们的婚礼</p>
   <div class="thread"></div>
   <blockquote>好久不见<br>当看到这封邀请函的时候<br>我们的婚礼<br>已经进入倒计时</blockquote>
  </section>
  <section class="meet" aria-label="新郎和新娘">
   <figure class="solo"><img decoding="async" src="media/28.webp" onerror="this.onerror=null;this.src='media/28-hq.jpg'" alt="白纱与黑西装，莹莹和明忠一起开怀微笑"></figure>
-  <div class="stamp">WEDDING</div>
+  <h2 class="stamp"><strong class="letters" lang="en" aria-label="Welcome to our Wedding"><b>W</b>elcome to our <b>W</b>edding</strong></h2>
   <p>我对爱的具象化认知<br>是人群中第一眼就确定的对视<br>是对美好事物感性的分享<br>是紧紧的拥抱和享有眼泪的彼此的肩膀<br>是无时不刻的惦记和难以克制的想念</p>
   <figure class="together">
    <img loading="lazy" decoding="async" src="media/31.webp" onerror="this.onerror=null;this.src='media/31-hq.jpg'" alt="柴莹莹与郭明忠牵手相视而笑">
@@ -425,12 +426,19 @@ h3 em{font:1.32rem/1 var(--rom);margin:0 .72rem 0 .92rem;color:#98816b}
  addEventListener('resize',size,{passive:true});
  size();
 
+ // Keep partially decoded scans out of the portrait while it downloads.
+ const cover=$('.door img');
+ if(!cover.complete){
+  cover.style.visibility='hidden';
+  const show=()=>cover.style.removeProperty('visibility');
+  cover.addEventListener('load',show,{once:true});
+  cover.addEventListener('error',show,{once:true});
+ }
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  if(reduce.matches||!('IntersectionObserver' in window))return;
  const book=$('#book');
  // With scripts off, print, or a restored reading position, the whole letter stays readable.
  if(scrollY < 8) {
-  const cover=$('.door img');
   book.classList.add('opening-scene');
   const start=()=>book.classList.add('ready');
   if(cover.complete) start();
